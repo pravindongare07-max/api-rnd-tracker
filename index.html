@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#163b5c"><link rel="manifest" href="manifest.webmanifest">
+<title>API R&D Experiment Tracker</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f7;color:#1d2b36;font:15px Arial}
+header{background:#163b5c;color:white;padding:18px}h1{font-size:20px;margin:0}main{max-width:850px;margin:auto;padding:14px}
+nav,.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}button{border:0;border-radius:9px;padding:11px 14px;background:#e1eaf0;color:#163b5c;font-weight:bold}
+button.primary{background:#1769aa;color:white}.panel{background:white;border-radius:13px;padding:15px;margin:12px 0}
+h2{font-size:17px;margin:0 0 13px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+label{display:block;font-size:12px;font-weight:bold;margin-bottom:5px;color:#4b5b68}
+input,select,textarea{width:100%;padding:11px;border:1px solid #cbd6df;border-radius:8px;font:inherit}
+textarea{min-height:70px}.full{grid-column:1/-1}.hidden{display:none!important}.muted{font-size:12px;color:#627381;line-height:1.5}
+.item{border:1px solid #e0e7ec;border-radius:10px;padding:12px;margin:9px 0}.item small{color:#647482}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.full{grid-column:auto}}
+</style></head><body>
+<header><h1>API R&D Experiment Tracker</h1><div style="font-size:12px;margin-top:5px">Personal experiment register · Android edition</div></header>
+<main><nav><button class="tab primary" data-page="list">Register</button><button class="tab" data-page="form">New experiment</button><button class="tab" data-page="backup">Backup & settings</button></nav>
+<section id="list" class="panel"><h2>Experiment register</h2><input id="search" placeholder="Search experiment, product, stage or change"><div id="records"></div><p id="empty" class="muted">No experiments yet.</p></section>
+<section id="form" class="panel hidden"><h2 id="formTitle">New experiment</h2><form id="frm"><input id="rid" type="hidden"><div class="grid">
+<div><label>Date *</label><input id="date" type="date" required></div><div><label>Experiment No. *</label><input id="expNo" required placeholder="AMB-PD-001/26"></div>
+<div><label>Product / API *</label><input id="product" required></div><div><label>Stage</label><input id="stage"></div>
+<div class="full"><label>Objective</label><textarea id="objective"></textarea></div><div class="full"><label>Changes made</label><textarea id="changes" placeholder="What was changed compared with previous experiment?"></textarea></div>
+<div><label>Input quantity</label><input id="iq" type="number" step="any"></div><div><label>Input unit</label><select id="iu"><option>kg</option><option>g</option><option>mg</option><option>L</option><option>mL</option><option>Nos.</option></select></div>
+<div><label>Output quantity</label><input id="oq" type="number" step="any"></div><div><label>Output unit</label><select id="ou"><option>kg</option><option>g</option><option>mg</option><option>L</option><option>mL</option><option>Nos.</option></select></div>
+<div><label>Yield (%)</label><input id="yield" readonly></div><div><label>Input : Output ratio</label><input id="ratio" placeholder="e.g. 1 : 0.92"></div>
+<div class="full"><label>Process parameters</label><textarea id="parameters"></textarea></div><div class="full"><label>Observations</label><textarea id="observations"></textarea></div>
+<div class="full"><label>Analytical results</label><textarea id="analysis"></textarea></div><div class="full"><label>Conclusion / next action</label><textarea id="conclusion"></textarea></div>
+<div><label>Status</label><select id="status"><option>In progress</option><option>Completed</option><option>For review</option><option>On hold</option></select></div>
+<div><label>Attachments</label><input id="attachments" type="file" multiple accept="image/*,.pdf"></div></div>
+<p class="muted">Yield is calculated only when input and output units match. Attachments are kept in this browser's local storage.</p>
+<div class="actions"><button class="primary">Save experiment</button><button type="button" id="clear">Clear</button></div><p id="formMsg" class="muted"></p></form></section>
+<section id="backup" class="panel hidden"><h2>Backup & restore</h2><p class="muted">Records are stored on this device first. Download a full JSON backup regularly. Google Drive backup requires a hosted HTTPS address and Google OAuth Web Client ID.</p>
+<div class="actions"><button class="primary" id="json">Download full backup</button><button id="csv">Export register CSV</button><label for="restore" style="padding:11px;background:#e1eaf0;border-radius:9px">Restore JSON backup</label><input id="restore" type="file" accept="application/json" class="hidden"></div>
+<hr><h2>Google Drive</h2><label>Google OAuth Web Client ID</label><input id="clientId" placeholder="Paste Web Client ID"><div class="actions"><button class="primary" id="connect">Connect Drive</button><button id="driveSave">Back up to Drive</button><button id="driveLoad">Restore latest Drive backup</button></div><p id="backupMsg" class="muted"></p>
+<p class="muted">Drive backup uses Google's private app-data folder. Do not store confidential company or regulated GMP records here without permission.</p></section></main>
+<script src="https://accounts.google.com/gsi/client" async defer></script><script src="app.js"></script></body></html>
